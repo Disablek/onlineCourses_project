@@ -1,0 +1,25 @@
+services:
+  server:
+    build: service-registry/
+    command:
+      - java -jar service-registry-0.0.1-SNAPSHOT.jar
+    ports:
+      - 8761:8761
+    networks:
+      - server
+
+  user-service:
+    build: user-service/
+    command:
+     - java -jar user-service-0.0.1-SNAPSHOT.jar
+    networks:
+      - database
+      - server
+
+networks:
+  server:
+  database:
+
+volumes:
+  pgdata:
+    driver: local

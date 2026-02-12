@@ -1,16 +1,43 @@
 package com.practiseapp.userservice.controller;
 
+import com.practiseapp.userservice.dto.UserDto;
 import com.practiseapp.userservice.service.UserServiceImpl;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+
 @RestController
-//@RequestMapping("users")
+@RequestMapping("users")
+@RequiredArgsConstructor
 public class UserController {
 
-    // UserServiceImpl userService;
+     final UserServiceImpl userService;
+
+    @PostMapping("/create")
+    public ResponseEntity<?> CreateUser(@RequestBody UserDto userDto) {
+        UserDto createdUser = userService.CreateUser(userDto);
+        if (createdUser != null) {
+            return ResponseEntity.ok(createdUser);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(null);
+        }
+    }
+
+    @GetMapping("/get/{email}")
+    public ResponseEntity<UserDto> getUser(@PathVariable String email) {
+        UserDto userDto = userService.getUserByEmail(email);
+
+        if (userDto != null) {
+            return ResponseEntity.ok(userDto);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(null);
+        }
+    }
+
 
     @GetMapping("/test")
     public ResponseEntity<?> getUserByEmail(){

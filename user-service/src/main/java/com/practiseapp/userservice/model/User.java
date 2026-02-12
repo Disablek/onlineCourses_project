@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.Length;
 import org.springframework.data.annotation.CreatedDate;
@@ -14,6 +15,7 @@ import org.springframework.data.annotation.LastModifiedDate;
 
 import java.time.LocalDateTime;
 
+@Data
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
@@ -22,6 +24,7 @@ import java.time.LocalDateTime;
 public class User {
     @Id
     @Email
+    @Column(name="email")
     private String email;
 
     @NotEmpty(message = "Firstname shouldn't be empty")
@@ -32,17 +35,15 @@ public class User {
     @Column(name="last_name")
     private String lastName;
 
-    @Nullable
     @Column(name="sur_name")
     private String surName;
 
     @NotNull
-    @Length(min=6, max=100)
     private String password;
 
     @NotNull
     @Column(name="is_active")
-    private boolean isActive;
+    private Boolean isActive;
 
     @CreatedDate
     @Column(name = "created_at", nullable = false)

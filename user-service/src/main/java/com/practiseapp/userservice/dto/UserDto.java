@@ -1,9 +1,20 @@
 package com.practiseapp.userservice.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-public record UserDto(
-    String email,
-    String firstName,
-    String lastName,
-    String surName) {
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class UserDto{
+    private String email;
+
+    private String firstName;
+
+    private String lastName;
+
+    private String surName;
+
+    private Boolean isActive;
 }

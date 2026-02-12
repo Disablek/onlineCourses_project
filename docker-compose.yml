@@ -10,6 +10,7 @@ services:
       - backnet
 
 ### User-service ###
+
   postgres:
     container_name: postgres
     image: postgres:13.3
@@ -34,8 +35,6 @@ services:
 
   user-service:
     container_name: user-service
-    ports:
-      - "8081:8080"
     build: user-service/
     command:
       - java -jar user-service-0.0.1-SNAPSHOT.jar
@@ -45,6 +44,23 @@ services:
     networks:
       - backnet
     restart: on-failure
+
+###===========================
+### API GATEWAY
+###===========================
+  gateway:
+    container_name: gateway-service
+    build: api-gateway/
+    command:
+      - java -jar api-gateway-0.0.1-SNAPSHOT.jar
+    ports:
+      - "8082:8082"
+    networks:
+      - backnet
+    restart: on-failure
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 networks:
   backnet:

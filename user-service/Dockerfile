@@ -1,9 +1,4 @@
-FROM eclipse-temurin:17-jdk-alpine
-
-WORKDIR /app
-
+# Dockerfile для user-service
+FROM base AS user-service
 COPY build/libs/user-service-0.0.1-SNAPSHOT.jar /app/app.jar
-
-#EXPOSE 0
 ENTRYPOINT ["java","-jar","app.jar"]
-CMD ["--spring.profiles.active=postgres"]

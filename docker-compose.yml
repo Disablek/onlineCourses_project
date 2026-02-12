@@ -1,25 +1,54 @@
 services:
   server:
+    container_name: service-registry
     build: service-registry/
     command:
       - java -jar service-registry-0.0.1-SNAPSHOT.jar
     ports:
-      - 8761:8761
+      - "8761:8761"
     networks:
-      - server
+      - backnet
+
+### User-service ###
+  postgres:
+    container_name: postgres
+    image: postgres:13.3
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    environment:
+      TZ: Europe/Minsk
+      PGTZ: Europe/Minsk
+      POSTGRES_DB: practise-app
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "pgpwd4habr"
+      PGDATA: /data/postgres
+    volumes:
+      - postgres.volume:/data/postgres
+    networks:
+      - backnet
 
   user-service:
+    container_name: user-service
+    ports:
+      - "8081:8080"
     build: user-service/
     command:
-     - java -jar user-service-0.0.1-SNAPSHOT.jar
+      - java -jar user-service-0.0.1-SNAPSHOT.jar
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks:
-      - database
-      - server
+      - backnet
+    restart: on-failure
 
 networks:
-  server:
+  backnet:
   database:
 
 volumes:
-  pgdata:
-    driver: local
+  postgres.volume:
